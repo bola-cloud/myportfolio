@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ContactInquiryMail;
 use Illuminate\Http\Request;
 use App\Models\ContactMessage;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class ContactMessageController extends Controller
 {
@@ -24,8 +26,16 @@ class ContactMessageController extends Controller
 
         ContactMessage::create($data);
 
-        // Dispatch WhatsApp notification via Wasl-X Broadcast API
-        $this->sendWhatsAppBroadcast($data);
+        // 1. Primary notification: Email to portfolio owner (with Reply-To set to client)
+        $this->sendEmailNotification($data);
+
+        // 2. Optional instant push notification: Telegram Bot (free & reliable)
+        $this->sendTelegramNotification($data);
+
+        // 3. Optional WhatsApp broadcast (disabled by default via WASLX_BROADCAST_ENABLED=false)
+        if (config('services.waslx.enabled')) {
+            $this->sendWhatsAppBroadcast($data);
+        }
 
         // The template's frontend (public/template/assets/vendor/php-email-form/validate.js)
         // expects a plain text response of exactly 'OK' for AJAX submissions.
@@ -35,6 +45,62 @@ class ContactMessageController extends Controller
         }
 
         return back()->with('success', 'Your message has been sent. Thank you!');
+    }
+
+    /**
+     * Send contact inquiry notification via Email with Reply-To set to the sender.
+     */
+    protected function sendEmailNotification(array $data): void
+    {
+        $recipient = config('services.contact.notify_email', 'bola.ishak41@gmail.com');
+        if (empty($recipient)) {
+            return;
+        }
+
+        try {
+            Mail::to($recipient)->send(new ContactInquiryMail($data));
+            Log::info('Contact inquiry email sent to: ' . $recipient);
+        } catch (\Throwable $e) {
+            Log::error('Contact inquiry email dispatch failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Optional instant push notification via Telegram Bot API.
+     */
+    protected function sendTelegramNotification(array $data): void
+    {
+        $botToken = config('services.telegram.bot_token');
+        $chatId = config('services.telegram.chat_id');
+
+        if (empty($botToken) || empty($chatId)) {
+            return;
+        }
+
+        $now = now()->setTimezone('Africa/Cairo')->format('Y-m-d h:i A');
+        $subject = !empty($data['subject']) ? trim($data['subject']) : 'General Technical Inquiry';
+
+        $text = implode("\n", [
+            "🚀 New Portfolio Inquiry",
+            "👤 Name: " . trim($data['name']),
+            "📧 Email: " . trim($data['email']),
+            "📌 Subject: " . $subject,
+            "📝 Message:\n" . trim($data['message']),
+            "⏰ Time: " . $now . " (Cairo)",
+        ]);
+
+        try {
+            $response = Http::timeout(8)->post("https://api.telegram.org/bot{$botToken}/sendMessage", [
+                'chat_id' => $chatId,
+                'text' => $text,
+            ]);
+
+            if (!$response->successful()) {
+                Log::warning('Telegram notification returned status ' . $response->status());
+            }
+        } catch (\Throwable $e) {
+            Log::error('Telegram notification dispatch failed: ' . $e->getMessage());
+        }
     }
 
     /**

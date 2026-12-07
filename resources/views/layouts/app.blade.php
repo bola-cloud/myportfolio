@@ -4,16 +4,13 @@
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Bola Naguib (Bola Ishak) — Senior Full-Stack & DevOps Engineer | Enterprise SaaS, FinTech & Cloud Architect</title>
-    <meta content="Portfolio of Bola Naguib (Bola Ishak) — Senior Full-Stack & DevOps Engineer & Technical Consultant with 5+ years of experience in Enterprise SaaS, FinTech, Microservices, Real-time IoT, Docker, and AWS Cloud Architecture." name="description">
-    <meta content="Bola Naguib, Bola Ishak, Senior Full-Stack Engineer, DevOps Engineer, Technical Consultant, Laravel, Vue.js, Docker, AWS, MySQL Optimization, Redis, Microservices, FinTech, MEN TOO, Wasl-X, Clinova" name="keywords">
-    
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:title" content="Bola Naguib — Senior Full-Stack & DevOps Engineer | Enterprise SaaS & Cloud Architect">
-    <meta property="og:description" content="Senior Full-Stack & DevOps Engineer with 5+ years building scalable SaaS, FinTech, and real-time distributed platforms. Available for Remote Contracts & Consultancy.">
-    <meta property="og:image" content="{{ asset('projects/mentoo.jpg') }}">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+    @hasSection('seo')
+        @yield('seo')
+    @else
+        @include('partials.seo')
+    @endif
+
+    @stack('schema')
 
     <!-- Favicons -->
     <link href="{{ asset('template/assets/img/bola-profile.png') }}?v=2" rel="icon">
@@ -63,7 +60,8 @@
                 <li><a href="{{ url('/#about') }}"><i class="bi bi-person navicon"></i> About</a></li>
                 <li><a href="{{ url('/#resume') }}"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
                 <li><a href="{{ url('/#portfolio') }}" class="{{ request()->is('portfolio*') ? 'active' : '' }}"><i class="bi bi-images navicon"></i> Portfolio</a></li>
-                <li><a href="{{ url('/#services') }}"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+                <li><a href="{{ url('/#services') }}" class="{{ request()->is('services*') ? 'active' : '' }}"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+                <li><a href="{{ route('blog.index') }}" class="{{ request()->is('blog*') ? 'active' : '' }}"><i class="bi bi-journal-code navicon"></i> Blog</a></li>
                 <li><a href="{{ url('/#contact') }}"><i class="bi bi-envelope navicon"></i> Contact</a></li>
             </ul>
         </nav>

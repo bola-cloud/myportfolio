@@ -1,5 +1,49 @@
 @extends('layouts.app')
 
+@push('schema')
+@php
+    $homeSchemas = [
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => 'Bola Ishak Naguib',
+            'alternateName' => 'Bola Naguib',
+            'jobTitle' => 'Senior Full-Stack & DevOps Engineer',
+            'url' => 'https://bolaeshaq.infinitsmart.com',
+            'email' => 'mailto:bola.ishak41@gmail.com',
+            'image' => asset('template/assets/img/bola-profile.png'),
+            'sameAs' => [
+                'https://github.com/bola-cloud',
+                'https://www.linkedin.com/in/bola-ishak-761000215/',
+            ],
+            'knowsAbout' => [
+                'Laravel', 'PHP 8.2+', 'Vue.js 3', 'MySQL Optimization', 'Redis',
+                'Docker', 'AWS', 'Microservices', 'Multi-Tenant SaaS', 'Laravel Reverb',
+                'Thawani', 'OM Pay', 'InstaPay', 'Smart ERP'
+            ],
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'ProfessionalService',
+            'name' => 'Bola Ishak Naguib — Senior Full-Stack & DevOps Consultancy',
+            'url' => 'https://bolaeshaq.infinitsmart.com',
+            'image' => asset('projects/mentoo.jpg'),
+            'telephone' => '+971555873368',
+            'email' => 'bola.ishak41@gmail.com',
+            'areaServed' => ['Egypt', 'United Arab Emirates', 'Oman', 'GCC', 'Europe', 'Worldwide'],
+            'serviceType' => [
+                'Laravel Performance Optimization',
+                'GCC & MENA Payment Gateway Integration',
+                'ERP & E-Commerce Bi-Directional Sync',
+                'Server-Side WhatsApp OTP Automation',
+                'Custom B2B SaaS & Enterprise MVP Development',
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($homeSchemas, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
 @php
     $showcaseProjects = $projects ?? \App\Http\Controllers\PortfolioController::allProjects();
@@ -15,7 +59,7 @@
             <!-- Availability Badge -->
             <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-3 hero-availability-badge">
                 <span class="pulse-dot"></span>
-                <span class="text-success fw-bold small" style="letter-spacing: 0.3px;">🟢 Available for Senior Remote Contracts &amp; Technical Consultancy (Worldwide &amp; GCC)</span>
+                <span class="text-success fw-bold small" style="letter-spacing: 0.3px;">Available for Senior Full-Time Roles (EU/GCC Relocation) &amp; B2B Technical Consultancy</span>
             </div>
 
             <h1 class="display-3 fw-bold text-white mb-2 tracking-tight">Bola Naguib <span class="text-white-50 fs-2 fw-normal">(Bola Ishak)</span></h1>
@@ -45,8 +89,8 @@
 
             <!-- Quick Action Buttons -->
             <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
-                @if(file_exists(public_path('Bola_Naguib_CV.pdf')))
-                    <a href="{{ asset('Bola_Naguib_CV.pdf') }}" download="Bola_Naguib_Senior_FullStack_DevOps_CV.pdf" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-lg d-inline-flex align-items-center" title="Download Official CV (PDF)">
+                @if(file_exists(public_path('cv/Bola-Ishak-Naguib-CV.pdf')))
+                    <a href="{{ asset('cv/Bola-Ishak-Naguib-CV.pdf') }}" download="Bola-Ishak-Naguib-CV.pdf" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-lg d-inline-flex align-items-center" title="Download Official CV (PDF)">
                         <i class="bi bi-file-earmark-arrow-down-fill me-2 fs-5"></i> Download CV (PDF)
                     </a>
                 @else
@@ -104,7 +148,7 @@
             <div class="row gy-4 justify-content-center align-items-center">
             <div class="col-lg-4 text-center">
                 <div class="position-relative d-inline-block">
-                    <img src="{{ asset('template/assets/img/bola-profile.png') }}?v=2" class="img-fluid rounded-4 shadow-lg border border-3 border-light" alt="Bola Naguib" style="max-width: 320px; object-fit: cover;">
+                    <img src="{{ asset('template/assets/img/bola-profile.png') }}?v=2" class="img-fluid rounded-4 shadow-lg border border-3 border-light" alt="Bola Ishak Naguib — Senior Full-Stack and DevOps Engineer" loading="lazy" style="max-width: 320px; object-fit: cover;">
                     <div class="position-absolute bottom-0 end-0 bg-primary text-white px-3 py-2 rounded-pill shadow small fw-bold" style="transform: translate(10px, 10px);">
                         5+ Years Commercial
                     </div>
@@ -217,92 +261,83 @@
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
-                        <h4 class="fw-bold text-dark mb-3"><i class="bi bi-hdd-network text-primary me-2"></i>Backend &amp; Distributed Architecture</h4>
-                        
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">Laravel (PHP 8.2+), Eloquent &amp; Artisan</span>
-                                <span class="text-primary fw-bold small">98%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-primary" role="progressbar" style="width: 98%;"></div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="rounded-3 bg-primary bg-opacity-10 text-primary p-2 me-3"><i class="bi bi-hdd-network fs-4"></i></span>
+                            <div>
+                                <h4 class="fw-bold text-dark mb-0">Backend &amp; Architecture</h4>
+                                <span class="text-muted small">High-concurrency APIs, SaaS &amp; distributed systems</span>
                             </div>
                         </div>
-
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">RESTful APIs, Microservices &amp; WebSockets</span>
-                                <span class="text-primary fw-bold small">95%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-primary" role="progressbar" style="width: 95%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">Redis Caching, Horizon &amp; Distributed Queue Workers</span>
-                                <span class="text-primary fw-bold small">92%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-primary" role="progressbar" style="width: 92%;"></div>
-                            </div>
-                        </div>
-
-                        <div class="mb-0">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">Node.js, MQTT Telemetry &amp; PM2 Workers</span>
-                                <span class="text-primary fw-bold small">88%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-primary" role="progressbar" style="width: 88%;"></div>
-                            </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark border border-primary-subtle px-3 py-2 rounded-pill fw-semibold">Laravel / PHP 8.2+</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Node.js</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Python / Flask</span>
+                            <span class="badge bg-light text-dark border border-primary-subtle px-3 py-2 rounded-pill fw-semibold">Laravel Reverb</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">RESTful APIs</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Microservices</span>
+                            <span class="badge bg-light text-dark border border-primary-subtle px-3 py-2 rounded-pill fw-semibold">Multi-Tenant SaaS</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-6">
                     <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
-                        <h4 class="fw-bold text-dark mb-3"><i class="bi bi-cloud-arrow-up text-info me-2"></i>DevOps, Cloud &amp; Database Optimization</h4>
-                        
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">MySQL / MariaDB Indexing &amp; Query Optimization</span>
-                                <span class="text-info fw-bold small">95%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-info" role="progressbar" style="width: 95%;"></div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="rounded-3 bg-info bg-opacity-10 text-info p-2 me-3"><i class="bi bi-window-sidebar fs-4"></i></span>
+                            <div>
+                                <h4 class="fw-bold text-dark mb-0">Frontend</h4>
+                                <span class="text-muted small">Modern SPAs, reactive dashboards &amp; accessible UI</span>
                             </div>
                         </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark border border-info-subtle px-3 py-2 rounded-pill fw-semibold">Vue.js 3</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">React</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Next.js</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">TypeScript</span>
+                            <span class="badge bg-light text-dark border border-info-subtle px-3 py-2 rounded-pill fw-semibold">Tailwind CSS</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Livewire</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Alpine.js</span>
+                        </div>
+                    </div>
+                </div>
 
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">Docker Containerization &amp; Ubuntu Server Hardening</span>
-                                <span class="text-info fw-bold small">92%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-info" role="progressbar" style="width: 92%;"></div>
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="rounded-3 bg-success bg-opacity-10 text-success p-2 me-3"><i class="bi bi-database-check fs-4"></i></span>
+                            <div>
+                                <h4 class="fw-bold text-dark mb-0">Databases &amp; Real-Time</h4>
+                                <span class="text-muted small">Query tuning, atomic locking &amp; telemetry streams</span>
                             </div>
                         </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark border border-success-subtle px-3 py-2 rounded-pill fw-semibold">MySQL / MariaDB Optimization</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">MongoDB</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">PostgreSQL</span>
+                            <span class="badge bg-light text-dark border border-success-subtle px-3 py-2 rounded-pill fw-semibold">Redis</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">MQTT</span>
+                            <span class="badge bg-light text-dark border border-success-subtle px-3 py-2 rounded-pill fw-semibold">WebSockets</span>
+                        </div>
+                    </div>
+                </div>
 
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">AWS Cloud (EC2, S3, RDS, CloudWatch)</span>
-                                <span class="text-info fw-bold small">90%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-info" role="progressbar" style="width: 90%;"></div>
+                <div class="col-lg-6">
+                    <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="rounded-3 bg-warning bg-opacity-10 text-warning p-2 me-3"><i class="bi bi-cloud-check fs-4"></i></span>
+                            <div>
+                                <h4 class="fw-bold text-dark mb-0">DevOps, Cloud &amp; AI Tooling</h4>
+                                <span class="text-muted small">Containerization, CI/CD, automated QA &amp; AI workflows</span>
                             </div>
                         </div>
-
-                        <div class="mb-0">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span class="fw-semibold small">Vue.js 3, Livewire &amp; Custom Luxury CSS3 UI Systems</span>
-                                <span class="text-info fw-bold small">94%</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-info" role="progressbar" style="width: 94%;"></div>
-                            </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark border border-warning-subtle px-3 py-2 rounded-pill fw-semibold">AWS (EC2 / S3 / RDS)</span>
+                            <span class="badge bg-light text-dark border border-warning-subtle px-3 py-2 rounded-pill fw-semibold">Docker</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">CI/CD</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">GitHub Actions</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Linux / Ubuntu</span>
+                            <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fw-medium">Unit &amp; Feature Testing</span>
+                            <span class="badge bg-light text-dark border border-warning-subtle px-3 py-2 rounded-pill fw-semibold">AI-Assisted Workflows: Cursor, Claude, LLM APIs</span>
                         </div>
                     </div>
                 </div>
@@ -338,7 +373,7 @@
                             <li><strong>Email:</strong> <a href="mailto:bola.ishak41@gmail.com">bola.ishak41@gmail.com</a></li>
                             <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/bola-ishak-761000215" target="_blank" rel="noopener">linkedin.com/in/bola-ishak-761000215</a></li>
                             <li><strong>GitHub:</strong> <a href="https://github.com/bola-cloud" target="_blank" rel="noopener">github.com/bola-cloud</a></li>
-                            <li><strong>Portfolio:</strong> <a href="https://bolaeshaq.wasl-x.com/" target="_blank" rel="noopener">bolaeshaq.wasl-x.com</a></li>
+                            <li><strong>Portfolio:</strong> <a href="https://bolaeshaq.infinitsmart.com" target="_blank" rel="noopener">bolaeshaq.infinitsmart.com</a></li>
                         </ul>
                         </div><!-- End Resume Item -->
                     </div>
@@ -364,28 +399,68 @@
             </div>
 
             <div class="col-lg-12 mt-5" data-aos="fade-up" data-aos-delay="200">
-                <div class="d-flex justify-content-center">
-                    <h3 class="resume-title">Flagship Enterprise Roles &amp; Production Track Record</h3>
+                <div class="d-flex justify-content-center mb-3">
+                    <h3 class="resume-title">Professional Experience (Employment &amp; Consulting)</h3>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <!-- Masqat App -->
+                    <div class="col-md-4" data-aos="fade-up">
+                        <div class="resume-item border-start border-3 border-success ps-3 bg-white p-4 rounded-4 shadow-sm h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h4 class="mb-0 text-dark">Masqat App</h4>
+                                <span class="badge bg-success small fw-bold">Contract | Remote</span>
+                            </div>
+                            <div class="text-primary fw-semibold small mb-1">Senior Full-Stack &amp; DevOps Engineer</div>
+                            <h5 class="text-secondary small mb-3">Feb 2025 – Present — Muscat, Oman (Remote)</h5>
+                            <ul class="mb-0">
+                                <li>Eliminated critical N+1 query bottlenecks and tuned schema indices, cutting financial data retrieval latency by 30%.</li>
+                                <li>Architected Smart ERP bi-directional sync across 10,000+ SKUs, reducing stock discrepancies by 95%.</li>
+                                <li>Integrated Thawani &amp; OM Pay payment gateways with idempotent webhook validation and Docker/CI-CD pipelines.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Edu-Lens -->
+                    <div class="col-md-4" data-aos="fade-up">
+                        <div class="resume-item border-start border-3 border-primary ps-3 bg-white p-4 rounded-4 shadow-sm h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h4 class="mb-0 text-dark">Edu-Lens</h4>
+                                <span class="badge bg-primary small fw-bold">Full-Time | On-site</span>
+                            </div>
+                            <div class="text-primary fw-semibold small mb-1">Full-Stack Developer</div>
+                            <h5 class="text-secondary small mb-3">Dec 2023 – Sep 2024 — Egypt</h5>
+                            <ul class="mb-0">
+                                <li>Stabilized production EdTech platform serving 10,000+ concurrent students, reducing critical errors by 80%.</li>
+                                <li>Optimized Laravel/MySQL queries with strategic indexing and Redis caching, cutting page load times by 55%.</li>
+                                <li>Built gamified student portals and private instructor dashboards with RBAC and video protection.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Self-Employed -->
+                    <div class="col-md-4" data-aos="fade-up">
+                        <div class="resume-item border-start border-3 border-warning ps-3 bg-white p-4 rounded-4 shadow-sm h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h4 class="mb-0 text-dark">Self-Employed</h4>
+                                <span class="badge bg-warning text-dark small fw-bold">Remote &amp; On-site</span>
+                            </div>
+                            <div class="text-primary fw-semibold small mb-1">Freelance Tech Consultant</div>
+                            <h5 class="text-secondary small mb-3">Apr 2021 – Present</h5>
+                            <p class="small text-muted mb-2"><em>Full-time Apr 2021 – Dec 2023; part-time alongside roles Jan 2024 – Present</em></p>
+                            <ul class="mb-0">
+                                <li>Delivered enterprise SaaS platforms, multi-vendor marketplaces, IoT dashboards, and FinTech integrations across Egypt, GCC, and Europe.</li>
+                                <li>Provided Laravel performance audits, AWS/Docker infrastructure hardening, and server-side WhatsApp OTP automation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center mb-3">
+                    <h3 class="resume-title">Selected Enterprise &amp; Client Projects</h3>
                 </div>
 
                 <div class="row g-4">
-
-                    <!-- MEN TOO -->
-                    <div class="col-md-6" data-aos="fade-up">
-                        <div class="resume-item border-start border-3 border-warning ps-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">MEN TOO | Lead Full-Stack Developer &amp; UI/UX Architect</h4>
-                            <span class="badge bg-warning text-dark small fw-bold">Flagship Marketplace</span>
-                        </div>
-                        <h5 class="text-secondary small">2025 – Current — Egypt &amp; MENA</h5>
-                        <ul>
-                            <li>Architected ultra-fast luxury monochrome design system (ounass-luxury.css) with dynamic RTL/LTR support and responsive mobile drawer navigation.</li>
-                            <li>Integrated Egypt's National Instant Payment Network (InstaPay) with reference validation workflows alongside Cards and COD.</li>
-                            <li>Built isolated 4-tier operational engine: Storefront, Vendor Dashboard, Super Admin Suite, and Delivery Dispatch.</li>
-                            <li>Eliminated DOM bottlenecks and optimized Laravel Blade/Query caching to significantly slash Time to First Byte (TTFB) to &lt;150ms.</li>
-                        </ul>
-                        </div>
-                    </div>
 
                     <!-- Wasl-X -->
                     <div class="col-md-6" data-aos="fade-up">
@@ -394,7 +469,7 @@
                             <h4 class="mb-0 text-dark">Wasl-X | Lead Backend Architect &amp; DevOps Engineer</h4>
                             <span class="badge bg-primary small fw-bold">Delivery Ecosystem</span>
                         </div>
-                        <h5 class="text-secondary small">02/2025 – Current — Regional Delivery Platform</h5>
+                        <h5 class="text-secondary small">2025 – Present — Regional Delivery Platform</h5>
                         <ul>
                             <li>Engineered automated dispatch and routing engine tracking live order state transitions from cart to doorstep delivery via WebSockets.</li>
                             <li>Maintained 99.9% uptime by containerizing platform microservices via Docker on AWS Linux cloud infrastructure with automated CI/CD.</li>
@@ -404,103 +479,51 @@
                         </div>
                     </div>
 
-                    <!-- HiSpeed -->
+                    <!-- Alsa7a -->
                     <div class="col-md-6" data-aos="fade-up">
                         <div class="resume-item border-start border-3 border-success ps-3">
                         <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">HiSpeed | Lead Full-Stack Architect &amp; Systems Integration</h4>
-                            <span class="badge bg-success small fw-bold">Omnichannel Quick-Commerce</span>
+                            <h4 class="mb-0 text-dark">Alsa7a | Full-Stack Developer (Freelance)</h4>
+                            <span class="badge bg-success small fw-bold">Marketplace &amp; FinTech</span>
                         </div>
-                        <h5 class="text-secondary small">2024 – Current — Muscat, Oman</h5>
+                        <h5 class="text-secondary small">2025 – Present — Muscat, Oman</h5>
                         <ul>
-                            <li>Architected continuous bi-directional inventory, pricing, and invoice sync pipelines between Laravel and Smart ERP without race conditions.</li>
-                            <li>Automated real-time WhatsApp Business catalog mirroring dynamically reflecting stock levels and product updates.</li>
-                            <li>Engineered low-latency WebSocket connections powering both in-store thermal receipt printers and delivery driver dispatch apps.</li>
-                            <li>Integrated secure checkout workflows via Oman's Thawani Payment Gateway alongside Cash on Delivery.</li>
+                            <li>Built multi-sided sports marketplace connecting 500+ athletes with certified providers, processing $50K+ in initial quarter bookings.</li>
+                            <li>Engineered automated commission distribution system with escrow logic and multi-party payouts reducing manual processing by 90%.</li>
+                            <li>Integrated Thawani payment gateway with real-time webhook validation achieving 99.5% transaction success rate.</li>
                         </ul>
                         </div>
                     </div>
 
-                    <!-- Alkatar -->
-                    <div class="col-md-6" data-aos="fade-up">
-                        <div class="resume-item border-start border-3 border-secondary ps-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">Alkatar | Lead Full-Stack Developer &amp; E-Commerce Architect</h4>
-                            <span class="badge bg-secondary small fw-bold">Specialty Retail &amp; Gifting</span>
-                        </div>
-                        <h5 class="text-secondary small">2024 – Current — Muscat, Oman</h5>
-                        <ul>
-                            <li>Designed dynamic checkout customizer for bespoke luxury packaging, custom gift cards, and automated promotional items.</li>
-                            <li>Connected storefront orders directly to packing stations via WebSockets for instant receipt/label generation and rider notification.</li>
-                            <li>Integrated Thawani gateway with automated verification of digital receipts and instant transaction status callbacks.</li>
-                            <li>Implemented image asset compression and query caching to maintain lightning-fast category navigation across extensive catalogs.</li>
-                        </ul>
-                        </div>
-                    </div>
-
-                    <!-- Khairat Al-Anaam -->
-                    <div class="col-md-6" data-aos="fade-up">
-                        <div class="resume-item border-start border-3 border-danger ps-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">Khairat Al-Anaam | Senior Backend &amp; Payment Integration Specialist</h4>
-                            <span class="badge bg-danger small fw-bold">Variable-Weight Commerce</span>
-                        </div>
-                        <h5 class="text-secondary small">2024 – Current — Muscat, Oman</h5>
-                        <ul>
-                            <li>Engineered custom product attributes for butchery operations (packaging styles, preparation cuts, dynamic weight-tier pricing).</li>
-                            <li>Integrated Oman's OM Pay digital payment infrastructure with secure webhooks and reconciliation logs.</li>
-                            <li>Broadcasting WebSocket events to stream incoming butchery orders directly to prep-station printers and delivery queues.</li>
-                        </ul>
-                        </div>
-                    </div>
-
-                    <!-- Clinova -->
+                    <!-- Restaurant Ordering & Operations Ecosystem -->
                     <div class="col-md-6" data-aos="fade-up">
                         <div class="resume-item border-start border-3 border-info ps-3">
                         <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">Clinova | Lead Full-Stack Engineer &amp; Database Architect</h4>
-                            <span class="badge bg-info text-white small fw-bold">HealthTech EHR SaaS</span>
+                            <h4 class="mb-0 text-dark">Restaurant Ordering &amp; Operations Ecosystem | Lead Architect</h4>
+                            <span class="badge bg-info text-white small fw-bold">Laravel Reverb</span>
                         </div>
-                        <h5 class="text-secondary small">2024 – Current — Healthcare SaaS</h5>
+                        <h5 class="text-secondary small">2025 – Present — GCC &amp; MENA Hospitality</h5>
                         <ul>
-                            <li>Architected compliant Multi-Tenant schema separating clinical EHR patient data, appointment schedules, and branch billing.</li>
-                            <li>Built dynamic doctor appointment scheduling with automated SMS/WhatsApp reminders reducing patient no-shows by 45%.</li>
-                            <li>Engineered rapid prescription generator with drug interaction lookups, reducing doctor documentation time per consultation by 60%.</li>
-                            <li>Optimized complex medical history queries and relational lookups via Redis caching and targeted composite indexing.</li>
+                            <li>Architected real-time multi-app ecosystem powered by Laravel Reverb connecting customer ordering, kitchen display (KDS), and waiter/table management apps.</li>
+                            <li>Synchronized live order state transitions, table occupancy, split-billing, and thermal prep-station printing with sub-second WebSocket latency.</li>
+                            <li>Implemented Redis atomic locking and multi-branch RBAC separating kitchen stations, waiters, cashiers, and branch managers.</li>
                         </ul>
                         </div>
                     </div>
 
-                    <!-- Modular Enterprise ERP & Real Estate Suite -->
+                    <!-- MEN TOO -->
                     <div class="col-md-6" data-aos="fade-up">
                         <div class="resume-item border-start border-3 border-warning ps-3">
                         <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">Modular ERP &amp; Real Estate | Lead Backend Architect &amp; System Designer</h4>
-                            <span class="badge bg-warning text-dark small fw-bold">Active Architecture</span>
+                            <h4 class="mb-0 text-dark">MEN TOO | Lead Full-Stack Developer &amp; UI/UX Architect</h4>
+                            <span class="badge bg-warning text-dark small fw-bold">Flagship Marketplace</span>
                         </div>
-                        <h5 class="text-secondary small">2025 – Active Architecture &amp; Optimization — GCC &amp; Egypt</h5>
+                        <h5 class="text-secondary small">2025 – Present — Egypt &amp; MENA</h5>
                         <ul>
-                            <li>Immutable "Draft-to-Posted" voucher constraints enforcing strict GAAP financial integrity.</li>
-                            <li>Line-level sales order fulfillment with automated multi-warehouse inventory deduction.</li>
-                            <li>Dynamic broker commission calculators and property asset lifecycle management.</li>
-                            <li>High-throughput POS synchronization and multi-tenant organizational data isolation.</li>
-                        </ul>
-                        </div>
-                    </div>
-
-                    <!-- Masqat App -->
-                    <div class="col-md-6" data-aos="fade-up">
-                        <div class="resume-item border-start border-3 border-success ps-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">Masqat App (HiSpeed) | Senior Full-Stack &amp; DevOps Engineer</h4>
-                            <span class="badge bg-success small fw-bold">FinTech &amp; ERP</span>
-                        </div>
-                        <h5 class="text-secondary small">10/2024 – Current — Muscat, Oman</h5>
-                        <ul>
-                            <li>Eliminated critical N+1 query bottlenecks and tuned schema indices, reducing financial data retrieval latency by 30%.</li>
-                            <li>Built real-time Vue 3 dashboard interfaces connected to WebSockets for live ledger reconciliations and transactional telemetry.</li>
-                            <li>Integrated Smart ERP reducing stock discrepancies by 95% and eliminating manual price updates across 10,000+ SKUs.</li>
-                            <li>Implemented Thawani payment gateway with automated webhook validation, achieving 99.2% transaction success rate.</li>
+                            <li>Architected an ultra-fast custom luxury monochrome design system with dynamic RTL/LTR support and responsive mobile drawer navigation.</li>
+                            <li>Integrated Egypt's National Instant Payment Network (InstaPay) with reference validation workflows alongside Cards and COD.</li>
+                            <li>Built isolated 4-tier operational engine: Storefront, Vendor Dashboard, Super Admin Suite, and Delivery Dispatch.</li>
+                            <li>Eliminated DOM bottlenecks and optimized Laravel Blade/Query caching to significantly slash Time to First Byte (TTFB) to &lt;150ms.</li>
                         </ul>
                         </div>
                     </div>
@@ -512,7 +535,7 @@
                             <h4 class="mb-0 text-dark">ICTC | Senior Backend Consultant (EU-Partnered NGO Project)</h4>
                             <span class="badge bg-secondary small fw-bold">Beneficiary System</span>
                         </div>
-                        <h5 class="text-secondary small">08/2025 – 10/2025 — Cairo, Egypt</h5>
+                        <h5 class="text-secondary small">2025 — Cairo, Egypt</h5>
                         <ul>
                             <li>Architected enterprise beneficiary management platform processing 15,000+ refugee applications with two-step eligibility workflow.</li>
                             <li>Engineered multi-tenant RBAC with polymorphic relations serving 50+ associations with entity-scoped data isolation.</li>
@@ -521,18 +544,67 @@
                         </div>
                     </div>
 
-                    <!-- Followers Management -->
+                    <!-- Clinova -->
+                    <div class="col-md-6" data-aos="fade-up">
+                        <div class="resume-item border-start border-3 border-info ps-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h4 class="mb-0 text-dark">Clinova | Lead Full-Stack Engineer &amp; Database Architect</h4>
+                            <span class="badge bg-info text-white small fw-bold">HealthTech EHR SaaS</span>
+                        </div>
+                        <h5 class="text-secondary small">2024 – 2025 — Healthcare SaaS</h5>
+                        <ul>
+                            <li>Architected compliant Multi-Tenant schema separating clinical EHR patient data, appointment schedules, and branch billing.</li>
+                            <li>Built dynamic doctor appointment scheduling with automated SMS/WhatsApp reminders reducing patient no-shows by 45%.</li>
+                            <li>Engineered rapid prescription generator with drug interaction lookups, reducing doctor documentation time per consultation by 60%.</li>
+                            <li>Optimized complex medical history queries and relational lookups via Redis caching and targeted composite indexing.</li>
+                        </ul>
+                        </div>
+                    </div>
+
+                    <!-- SGH Digital Signage -->
+                    <div class="col-md-6" data-aos="fade-up">
+                        <div class="resume-item border-start border-3 border-danger ps-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h4 class="mb-0 text-dark">SGH Digital Signage | Lead System Architect</h4>
+                            <span class="badge bg-danger small fw-bold">HealthTech &amp; IoT</span>
+                        </div>
+                        <h5 class="text-secondary small">2024 – 2025 — Saudi German Hospital Cairo</h5>
+                        <ul>
+                            <li>Engineered automated digital signage orchestration platform managing 1,000+ hospital screens simultaneously with 99.8% sync reliability.</li>
+                            <li>Implemented Laravel Scheduling, cron workers, and MQTT (QoS 1) achieving &lt;2-second content delivery latency.</li>
+                            <li>Optimized MySQL with composite indexing and Redis caching supporting concurrent telemetry with &lt;200ms API latency.</li>
+                        </ul>
+                        </div>
+                    </div>
+
+                    <!-- Followers Platform / EG Follow -->
                     <div class="col-md-6" data-aos="fade-up">
                         <div class="resume-item border-start border-3 border-dark ps-3">
                         <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h4 class="mb-0 text-dark">Followers Platform | Full-Stack Architect &amp; DevOps Engineer</h4>
+                            <h4 class="mb-0 text-dark">Followers Platform / EG Follow | Full-Stack &amp; DevOps</h4>
                             <span class="badge bg-dark small fw-bold">High-Volume SaaS</span>
                         </div>
-                        <h5 class="text-secondary small">01/2025 – Current</h5>
+                        <h5 class="text-secondary small">2023 — Cairo, Egypt</h5>
                         <ul>
                             <li>Architected social media engagement platform supporting 10,000+ active users and processing 1,000+ orders/day with real-time fulfillment via MQTT.</li>
                             <li>Implemented Node.js MQTT permanent subscribers managed via PM2 and Supervisor with Redis queues for guaranteed message delivery.</li>
                             <li>Optimized MySQL with composite indexes achieving &lt;100ms query response under 500 concurrent operations.</li>
+                        </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mazaya Almasya -->
+                    <div class="col-md-6" data-aos="fade-up">
+                        <div class="resume-item border-start border-3 border-secondary ps-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h4 class="mb-0 text-dark">Mazaya Almasya | IoT &amp; Full-Stack Engineer</h4>
+                            <span class="badge bg-secondary small fw-bold">IoT &amp; Embedded Cloud</span>
+                        </div>
+                        <h5 class="text-secondary small">2023 — Cairo, Egypt</h5>
+                        <ul>
+                            <li>Built real-time smart home dashboard with Laravel and Livewire enabling monitoring and control of 500+ IoT devices (&lt;300ms latency).</li>
+                            <li>Integrated MQTT and WebSockets for bidirectional communication between cloud servers and embedded hardware.</li>
+                            <li>Designed REST APIs for mobile apps reducing average latency by 45% via Redis caching.</li>
                         </ul>
                         </div>
                     </div>
@@ -719,51 +791,69 @@
             <div class="container" data-aos="fade-up" data-aos-delay="100">
                 <div class="row g-4">
                     <div class="col-md-6 col-lg-4">
-                        <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border">
-                            <div class="icon mb-3 text-primary"><i class="bi bi-layers-half fs-2"></i></div>
-                            <h4 class="fw-bold text-dark">Enterprise SaaS &amp; Multi-Tenancy</h4>
-                            <p class="text-secondary small mb-0">End-to-end SaaS development with tenant database isolation, polymorphic role architectures, automated onboarding, and recurring billing models.</p>
-                        </div>
+                        <a href="{{ route('services.show', 'laravel-optimization') }}" class="text-decoration-none d-block h-100">
+                            <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border d-flex flex-column">
+                                <div class="icon mb-3 text-danger"><i class="bi bi-speedometer2 fs-2"></i></div>
+                                <h4 class="fw-bold text-dark">Laravel Optimization &amp; MySQL Tuning</h4>
+                                <p class="text-secondary small mb-3 flex-grow-1">Eliminate N+1 queries, tune MySQL/MariaDB indexing, deploy Redis caching, and fix critical production bugs without downtime.</p>
+                                <span class="text-primary small fw-semibold">Explore Service <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </a>
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border">
-                            <div class="icon mb-3 text-success"><i class="bi bi-credit-card-2-front fs-2"></i></div>
-                            <h4 class="fw-bold text-dark">FinTech &amp; Regional Payments</h4>
-                            <p class="text-secondary small mb-0">Integration of regional payment gateways (Egypt's InstaPay, Oman's Thawani, Stripe) with strict transactional idempotency, automated webhook validation, and escrow flows.</p>
-                        </div>
+                        <a href="{{ route('services.show', 'gcc-payment-integration') }}" class="text-decoration-none d-block h-100">
+                            <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border d-flex flex-column">
+                                <div class="icon mb-3 text-success"><i class="bi bi-credit-card-2-front fs-2"></i></div>
+                                <h4 class="fw-bold text-dark">GCC &amp; MENA Payment Integration</h4>
+                                <p class="text-secondary small mb-3 flex-grow-1">Production-grade integration of Thawani, OM Pay, InstaPay, and Stripe with idempotent webhooks, escrow splitting, and audit logs.</p>
+                                <span class="text-primary small fw-semibold">Explore Service <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </a>
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border">
-                            <div class="icon mb-3 text-warning"><i class="bi bi-cloud-check fs-2"></i></div>
-                            <h4 class="fw-bold text-dark">Cloud DevOps &amp; Containerization</h4>
-                            <p class="text-secondary small mb-0">Dockerized production environments on AWS Linux (EC2, S3, RDS), automated CI/CD deployment pipelines, server hardening, Redis clusters, and zero-downtime releases.</p>
-                        </div>
+                        <a href="{{ route('services.show', 'erp-ecommerce-sync') }}" class="text-decoration-none d-block h-100">
+                            <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border d-flex flex-column">
+                                <div class="icon mb-3 text-info"><i class="bi bi-arrow-repeat fs-2"></i></div>
+                                <h4 class="fw-bold text-dark">ERP &amp; E-Commerce Bi-Directional Sync</h4>
+                                <p class="text-secondary small mb-3 flex-grow-1">Real-time Smart ERP &amp; warehouse synchronization for inventory, tiered pricing, and automated invoicing without race conditions.</p>
+                                <span class="text-primary small fw-semibold">Explore Service <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </a>
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border">
-                            <div class="icon mb-3 text-danger"><i class="bi bi-speedometer2 fs-2"></i></div>
-                            <h4 class="fw-bold text-dark">Database Tuning &amp; High Concurrency</h4>
-                            <p class="text-secondary small mb-0">MySQL / MariaDB query optimization, schema indexing, dead-lock prevention, Redis caching layers, and asynchronous worker queues for 10k+ daily users.</p>
-                        </div>
+                        <a href="{{ route('services.show', 'whatsapp-otp-automation') }}" class="text-decoration-none d-block h-100">
+                            <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border d-flex flex-column">
+                                <div class="icon mb-3 text-success"><i class="bi bi-whatsapp fs-2"></i></div>
+                                <h4 class="fw-bold text-dark">Server-Side WhatsApp OTP &amp; Automation</h4>
+                                <p class="text-secondary small mb-3 flex-grow-1">Cut SMS costs by 85% with server-side WhatsApp OTP microservices, order status alerts, and automated catalog mirroring.</p>
+                                <span class="text-primary small fw-semibold">Explore Service <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </a>
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border">
-                            <div class="icon mb-3 text-info"><i class="bi bi-broadcast fs-2"></i></div>
-                            <h4 class="fw-bold text-dark">Real-Time IoT &amp; Telemetry Pipelines</h4>
-                            <p class="text-secondary small mb-0">MQTT brokers, WebSocket bidirectional channels, firmware-to-cloud interfaces, live rider tracking, and digital signage orchestration across 1,000+ screens.</p>
-                        </div>
+                        <a href="{{ route('services.show', 'saas-mvp-development') }}" class="text-decoration-none d-block h-100">
+                            <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border d-flex flex-column">
+                                <div class="icon mb-3 text-primary"><i class="bi bi-layers-half fs-2"></i></div>
+                                <h4 class="fw-bold text-dark">Custom B2B SaaS &amp; Enterprise MVP</h4>
+                                <p class="text-secondary small mb-3 flex-grow-1">End-to-end multi-tenant SaaS, Cloud POS, and real-time Laravel Reverb ecosystems built for scale, RBAC isolation, and high uptime.</p>
+                                <span class="text-primary small fw-semibold">Explore Service <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </a>
                     </div>
 
                     <div class="col-md-6 col-lg-4">
-                        <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border">
-                            <div class="icon mb-3 text-secondary"><i class="bi bi-shield-lock fs-2"></i></div>
-                            <h4 class="fw-bold text-dark">Authentication &amp; Security Audits</h4>
-                            <p class="text-secondary small mb-0">Server-side WhatsApp OTP automation, OAuth2/JWT session hardening, HIPAA-aligned EHR controls, and WCAG 2.1 accessibility compliance.</p>
-                        </div>
+                        <a href="#contact" class="text-decoration-none d-block h-100">
+                            <div class="service-box p-4 h-100 shadow-sm rounded-4 bg-white border d-flex flex-column">
+                                <div class="icon mb-3 text-warning"><i class="bi bi-cloud-check fs-2"></i></div>
+                                <h4 class="fw-bold text-dark">Cloud DevOps, Docker &amp; Real-Time IoT</h4>
+                                <p class="text-secondary small mb-3 flex-grow-1">Dockerized AWS Linux (EC2, S3, RDS) deployments, GitHub Actions CI/CD, MQTT telemetry brokers, and zero-downtime releases.</p>
+                                <span class="text-primary small fw-semibold">Book Consultation <i class="bi bi-arrow-right ms-1"></i></span>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -821,7 +911,7 @@
                     <div class="mt-4 pt-3 border-top">
                         <div class="d-flex align-items-center gap-2 mb-2">
                             <span class="pulse-dot"></span>
-                            <span class="text-success small fw-bold">Active Status: Accepting Selected Q2/Q3 Contracts</span>
+                            <span class="text-success small fw-bold">Open to Senior Full-Time Roles &amp; Selected B2B Technical Contracts</span>
                         </div>
                         <p class="small text-muted mb-3">Whether you need an architect to scale an existing system or launch an enterprise flagship, feel free to reach out directly.</p>
                         

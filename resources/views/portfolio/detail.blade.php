@@ -1,5 +1,20 @@
 @extends('layouts.app')
 
+@section('seo')
+    @php
+        $seoTitle = data_get($project, 'title', 'Case Study') . ' — Bola Naguib';
+        $seoDescription = data_get($project, 'short_summary', \Illuminate\Support\Str::limit(data_get($project, 'description', ''), 155));
+        $seoImage = !empty(data_get($project, 'images.0')) ? asset(data_get($project, 'images.0')) : asset('projects/mentoo.jpg');
+    @endphp
+    @include('partials.seo', [
+        'seoTitle' => $seoTitle,
+        'seoDescription' => $seoDescription,
+        'seoCanonical' => 'https://bolaeshaq.infinitsmart.com/portfolio/' . $slug,
+        'seoImage' => $seoImage,
+        'seoType' => 'article',
+    ])
+@endsection
+
 @section('content')
 @php
     // Safe accessors with defaults
@@ -260,7 +275,7 @@
               <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden {{ $isCurrent ? 'ring-2 border-primary border-2' : '' }}">
                 <div class="position-relative overflow-hidden" style="height: 200px; background: #111;">
                   @if($thumb)
-                    <img src="{{ asset($thumb) }}" class="w-100 h-100 object-fit-cover" alt="{{ data_get($other, 'title', $otherSlug) }}">
+                    <img src="{{ asset($thumb) }}" class="w-100 h-100 object-fit-cover" alt="{{ data_get($other, 'title', $otherSlug) }}" loading="lazy">
                   @else
                     <div class="d-flex align-items-center justify-content-center h-100 text-muted">No Preview</div>
                   @endif

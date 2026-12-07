@@ -32,9 +32,19 @@ return [
     ],
 
     'waslx' => [
+        'enabled' => env('WASLX_BROADCAST_ENABLED', false),
         'broadcast_url' => env('WASLX_BROADCAST_URL', 'https://otp.wasl-x.com/api/v1/broadcast'),
         'token' => env('WASLX_BROADCAST_TOKEN'),
         'recipient_number' => env('WASLX_RECIPIENT_NUMBER', '201555622169'),
+    ],
+
+    'contact' => [
+        'notify_email' => env('CONTACT_NOTIFY_EMAIL', 'bola.ishak41@gmail.com'),
+    ],
+
+    'telegram' => [
+        'bot_token' => env('TELEGRAM_BOT_TOKEN'),
+        'chat_id' => env('TELEGRAM_CHAT_ID'),
     ],
 
 ];

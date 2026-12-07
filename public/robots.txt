@@ -1,2 +1,4 @@
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://bolaeshaq.infinitsmart.com/sitemap.xml
